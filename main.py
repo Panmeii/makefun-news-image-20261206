@@ -10,6 +10,7 @@ by hand (zlib for the image data, CRCs for the chunks). No network, no
 clock, no randomness: the same input always produces the same bytes.
 """
 
+import math
 import os
 import struct
 import zlib
@@ -154,7 +155,6 @@ class Page:
     def globe(self, cx, cy, r, color):
         """A small wire globe: circle, meridians and parallels."""
         # Circle outline, drawn as a ring of 1px steps.
-        import math
         steps = max(48, r * 6)
         for i in range(steps):
             a = 2 * math.pi * i / steps
